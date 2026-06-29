@@ -1,0 +1,133 @@
+---
+title: "Shiny App"
+subtitle: "Interactive Campaign Explorer"
+---
+
+## Prompt
+
+For Project 2 in the previous module, I created an interactive Shiny app. The app lets the audience filter the data by date range, select variables, and explore trends interactively.
+
+## My response
+
+I used Shiny because a regular static chart does not let the user explore the data. With Shiny, the audience can choose the channels, dates, and metric they want to see.
+
+This is useful because different users may care about different questions. For example, a marketing manager may care about revenue, while a social media specialist may care more about clicks or conversions.
+
+## Published Shiny app
+
+My app is published here:
+
+[Open my Shiny app](https://msolgi.shinyapps.io/msdm-project/)
+
+## What the app allows users to do
+
+The app allows users to:
+
+- filter the data by date range
+- select one or more marketing channels
+- choose a metric such as spend, clicks, conversions, or revenue
+- view an interactive trend chart
+- review a summary table by channel
+
+## Shiny app code
+
+```{r}
+#| eval: false
+library(shiny)
+library(shinydashboard)
+library(tidyverse)
+library(lubridate)
+library(plotly)
+library(DT)
+library(scales)
+
+campaign_data <- read_csv("marketing_campaign_data.csv") |>
+  mutate(date = as.Date(date))
+
+ui <- dashboardPage(
+  dashboardHeader(title = "Campaign Explorer"),
+  dashboardSidebar(
+    dateRangeInput(
+      "date_range",
+      "Choose date range",
+      start = min(campaign_data$date),
+      end = max(campaign_data$date)
+    ),
+    selectInput(
+      "channels",
+      "Choose channels",
+      choices = unique(campaign_data$channel),
+      selected = unique(campaign_data$channel),
+      multiple = TRUE
+    ),
+    selectInput(
+      "metric",
+      "Choose metric",
+      choices = c("spend", "clicks", "conversions", "revenue"),
+      selected = "conversions"
+    )
+  ),
+  dashboardBody(
+    fluidRow(
+      box(
+        title = "Trend Over Time",
+        width = 12,
+        plotlyOutput("trend_plot")
+      )
+    ),
+    fluidRow(
+      box(
+        title = "Channel Summary",
+        width = 12,
+        DTOutput("summary_table")
+      )
+    )
+  )
+)
+
+server <- function(input, output) {
+  filtered_data <- reactive({
+    campaign_data |>
+      filter(
+        date >= input$date_range[1],
+        date <= input$date_range[2],
+        channel %in% input$channels
+      )
+  })
+
+  output$trend_plot <- renderPlotly({
+    plot_data <- filtered_data() |>
+      group_by(date, channel) |>
+      summarize(value = sum(.data[[input$metric]]), .groups = "drop")
+
+    p <- ggplot(plot_data, aes(date, value, color = channel)) +
+      geom_line(linewidth = 1) +
+      labs(x = "Date", y = input$metric, color = "Channel") +
+      theme_minimal()
+
+    ggplotly(p)
+  })
+
+  output$summary_table <- renderDT({
+    filtered_data() |>
+      group_by(channel) |>
+      summarize(
+        spend = sum(spend),
+        clicks = sum(clicks),
+        conversions = sum(conversions),
+        revenue = sum(revenue),
+        roas = revenue / spend,
+        .groups = "drop"
+      ) |>
+      datatable(options = list(pageLength = 5))
+  })
+}
+
+shinyApp(ui, server)
+```
+
+## What I learned
+
+I learned that a Shiny app is useful when the audience needs control. Instead of showing only one chart, I can let users choose what they want to explore.
+
+This makes the analysis more useful because different people can answer their own questions from the same dataset.

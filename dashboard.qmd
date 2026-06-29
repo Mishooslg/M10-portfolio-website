@@ -1,0 +1,113 @@
+---
+title: "Quarto Dashboard"
+subtitle: "Marketing Campaign Performance"
+---
+
+## Prompt
+
+For Project 1 in the previous module, I created a static dashboard about a marketing campaign dataset. I copied the dashboard idea into this website so the audience can see my work in one place.
+
+## My response
+
+This dashboard tells a simple story about campaign performance across different digital marketing channels. The main question is: **Which channels give the best results for the campaign?**
+
+The dataset includes daily campaign results from January 1, 2025 to June 29, 2025. It includes channels like Google Ads, Facebook Ads, Instagram Ads, TikTok Ads, and Email.
+
+## Main results
+
+::: {.grid-2}
+
+::: {.card-box}
+### Total campaign spend
+
+The total campaign spend in the dataset is about **$465,120**.
+:::
+
+::: {.card-box}
+### Total revenue
+
+The total revenue is about **$1,125,953**.
+:::
+
+::: {.card-box}
+### Total conversions
+
+The campaign generated **16,954 conversions**.
+:::
+
+::: {.card-box}
+### Best ROAS channel
+
+Email has the highest return in this dataset, with a ROAS of about **21.13**.
+:::
+
+:::
+
+## Static dashboard code
+
+The code below is the type of code I used for the static dashboard. It reads the data, summarizes the channel performance, and creates visual charts.
+
+```{r}
+#| eval: false
+library(tidyverse)
+library(scales)
+library(gt)
+
+df <- read_csv("data/marketing_campaign_data.csv")
+
+channel_summary <- df |>
+  group_by(channel) |>
+  summarize(
+    spend = sum(spend),
+    impressions = sum(impressions),
+    clicks = sum(clicks),
+    conversions = sum(conversions),
+    revenue = sum(revenue),
+    roas = revenue / spend,
+    .groups = "drop"
+  )
+
+channel_summary |>
+  arrange(desc(roas)) |>
+  gt() |>
+  fmt_currency(columns = c(spend, revenue)) |>
+  fmt_number(columns = c(impressions, clicks, conversions), decimals = 0) |>
+  fmt_number(columns = roas, decimals = 2) |>
+  tab_header(
+    title = "Marketing Campaign Performance",
+    subtitle = "Channel summary"
+  )
+
+df |>
+  group_by(date, channel) |>
+  summarize(conversions = sum(conversions), .groups = "drop") |>
+  ggplot(aes(date, conversions, color = channel)) +
+  geom_line() +
+  labs(
+    title = "Conversions Over Time",
+    x = "Date",
+    y = "Conversions"
+  )
+
+channel_summary |>
+  ggplot(aes(reorder(channel, roas), roas)) +
+  geom_col() +
+  coord_flip() +
+  labs(
+    title = "ROAS by Channel",
+    x = "Channel",
+    y = "ROAS"
+  )
+```
+
+## Dashboard interpretation
+
+The dashboard shows that Email has the strongest performance compared with the other channels. It has lower spend, but it creates many conversions and strong revenue.
+
+Google Ads and Facebook Ads also bring traffic and conversions, but their return is lower than Email. TikTok Ads has the lowest ROAS in this dataset, so I would check the creative, targeting, and landing page before increasing spend there.
+
+## Link to static dashboard
+
+After publishing, I will place the static dashboard link here:
+
+[Static Dashboard URL - replace after publishing](https://your-github-username.github.io/m10-portfolio-website/dashboard.html)

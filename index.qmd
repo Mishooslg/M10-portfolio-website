@@ -1,0 +1,75 @@
+---
+title: "Mehrnoosh Solgi"
+subtitle: "Digital Marketing Analytics Portfolio"
+---
+
+::: {.hero}
+![](images/profile.svg){.profile-img fig-alt="Profile placeholder image with initials MS"}
+
+<div>
+
+# Hi, I am Mehrnoosh.
+
+I am a master's student in digital marketing. This website shows some of my work in marketing analytics, dashboards, and interactive reporting.
+
+My goal is to use data to understand customer behavior, improve campaigns, and help marketing teams make better decisions.
+
+</div>
+:::
+
+## Purpose of this website
+
+This website is for the **Hands-on Practice on Sharing Outputs with the Audience** assignment. I created it to show how marketing analytics work can be shared in a simple and professional way.
+
+The website includes four main parts:
+
+- a home page about me
+- a Quarto dashboard page
+- a Shiny app page
+- a short essay about Shinylive
+
+## Career aspirations
+
+I want to work in digital marketing analytics. I am interested in campaign performance, customer insights, marketing dashboards, and data storytelling.
+
+I want to help companies answer questions like:
+
+- Which marketing channel is working best?
+- Where should the budget go?
+- How can we improve customer engagement?
+- What do the data say about campaign performance?
+
+## Skills
+
+<span class="badge-soft">R</span>
+<span class="badge-soft">Quarto</span>
+<span class="badge-soft">Shiny</span>
+<span class="badge-soft">Dashboard Design</span>
+<span class="badge-soft">Digital Marketing</span>
+<span class="badge-soft">Data Visualization</span>
+<span class="badge-soft">Campaign Analytics</span>
+<span class="badge-soft">Customer Insights</span>
+
+## Education
+
+::: {.grid-2}
+
+::: {.card-box}
+### Master's Degree
+
+I am studying **Digital Marketing** at Cal Poly Pomona. My coursework includes marketing analytics, dashboards, data visualization, and digital strategy.
+:::
+
+::: {.card-box}
+### Bachelor's Degree
+
+I have a bachelor's degree in **Business Administration and Management**. This background helps me connect marketing data to business decisions.
+:::
+
+:::
+
+## What I learned in this module
+
+This module helped me understand that sharing the output is just as important as doing the analysis. A dashboard or website should be clear enough for people who do not know the technical details.
+
+I learned that Quarto websites can organize different outputs in one place. I also learned that a website can be used as a portfolio for class projects, professional work, and job applications.

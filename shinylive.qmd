@@ -1,0 +1,60 @@
+---
+title: "Essay on Shinylive"
+subtitle: "A simple explanation for coworkers"
+---
+
+## Prompt 1: What is Shinylive?
+
+## My response
+
+Shinylive is a way to run a Shiny app directly in the web browser. A traditional Shiny app usually needs a server. Shinylive is different because the app can run without a live R server after it is loaded.
+
+In simple words, Shinylive helps make Shiny apps more portable. It is useful when we want to share small interactive examples, class demos, or learning apps.
+
+## Prompt 2: How is Shinylive different from a traditional Shiny app?
+
+## My response
+
+A traditional Shiny app runs on a server, such as shinyapps.io. When the user clicks buttons or changes filters, the server does the work and sends the result back to the browser.
+
+A Shinylive app runs mostly in the browser. This means it does not need the same type of server after the app is published. The browser does more of the work.
+
+## Traditional Shiny app vs. Shinylive
+
+| Topic | Traditional Shiny | Shinylive |
+|---|---|---|
+| Where it runs | On a server | In the browser |
+| Hosting | Needs Shiny hosting | Can be hosted like a static website |
+| Good for | Bigger apps and real dashboards | Small demos and teaching examples |
+| Internet need | Needs server connection | Loads from website, then runs in browser |
+| Difficulty | Easier for normal Shiny users | May need extra setup |
+
+## Prompt 3: What are the pros of Shinylive?
+
+## My response
+
+Shinylive has some clear benefits:
+
+- It can be shared on a static website.
+- It does not need shinyapps.io for every app.
+- It is useful for teaching and examples.
+- It can make small interactive demos easy to access.
+- It can be good for a portfolio because users can interact with the app directly on the page.
+
+## Prompt 4: What are the cons of Shinylive?
+
+## My response
+
+Shinylive also has some limits:
+
+- It may not be best for large apps.
+- It may load slower at the beginning.
+- It may not work well with every R package.
+- It is not the best choice for private or sensitive business data.
+- It may require more setup than a normal Shiny app.
+
+## My conclusion
+
+For my own portfolio, I would use a normal Shiny app when I want a complete dashboard that is easy to deploy through shinyapps.io. I would use Shinylive when I want a smaller demo or teaching example that can live inside a static website.
+
+For this assignment, my Shiny app is already published on shinyapps.io, so I linked to that app from this website. If I wanted to improve the website later, I could try to add a Shinylive version directly inside one of the pages.

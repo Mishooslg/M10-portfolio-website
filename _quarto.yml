@@ -1,0 +1,40 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Mehrnoosh Solgi | Digital Marketing Analytics"
+  navbar:
+    background: primary
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "Dashboard"
+        href: dashboard.qmd
+      - text: "Shiny App"
+        href: shiny-app.qmd
+      - text: "Shinylive"
+        href: shinylive.qmd
+    right:
+      - icon: linkedin
+        href: "https://www.linkedin.com/"
+      - icon: github
+        href: "https://github.com/"
+  page-footer:
+    left: "Created for M10: Sharing Outputs with the Audience"
+    right: "Built with Quarto"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    code-tools: true
+    embed-resources: true
+
+execute:
+  echo: true
+  warning: false
+  message: false
